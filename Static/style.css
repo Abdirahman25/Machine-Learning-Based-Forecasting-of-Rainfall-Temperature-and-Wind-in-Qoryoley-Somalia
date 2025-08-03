@@ -1,0 +1,72 @@
+/* Reset default margin and padding */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Full background and centering */
+body {
+    background-image: url("cida.png");
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-attachment: fixed;
+    background-size: cover;
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: #333;
+    padding: 20px;
+}
+
+/* Title styling */
+h2 {
+    margin-bottom: 20px;
+}
+
+/* Error message */
+p[style] {
+    margin-top: 10px;
+}
+
+/* Input wrapper with icon */
+.input-icon {
+    position: relative;
+    margin: 15px 0;
+    width: 300px;
+}
+
+.input-icon .icon {
+    position: absolute;
+    left: 10px;
+    top: 10px;
+    color: #999;
+}
+
+.input-icon input {
+    width: 100%;
+    padding: 10px 40px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    text-align: center;
+}
+
+/* Submit button */
+input[type="submit"] {
+    margin-top: 15px;
+    padding: 10px 20px;
+    background-color: #28a745;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+input[type="submit"]:hover {
+    background-color: #218838;
+}

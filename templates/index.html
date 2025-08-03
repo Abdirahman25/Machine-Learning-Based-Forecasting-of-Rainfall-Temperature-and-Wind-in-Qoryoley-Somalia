@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Weather Predictor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='haye.css') }}" />
+</head>
+<body>
+    <h2>Qoryooley Somalia Weather Details</h2>
+    <form action="{{ url_for('predict') }}" method="POST">
+        Date (DD/MM/YYYY): <input type="text" name="date" value="{{ date or '' }}" placeholder="29/7/2025" required /><br />
+
+        Temp Max: <input type="text" name="tempmax" value="{{ tempmax or '' }}" required /><br />
+        Temp Min: <input type="text" name="tempmin" value="{{ tempmin or '' }}" required /><br />
+        Humidity: <input type="text" name="humidity" value="{{ humidity or '' }}" required /><br />
+        Precip: <input type="text" name="precip" value="{{ precip or '' }}" required /><br />
+        Wind Gust: <input type="text" name="windgust" value="{{ windgust or '' }}" required /><br />
+        Wind Speed: <input type="text" name="windspeed" value="{{ windspeed or '' }}" required /><br />
+        Cloud Cover: <input type="text" name="cloudcover" value="{{ cloudcover or '' }}" required /><br />
+        <input type="submit" value="Predict" />
+    </form>
+
+    {% if rf_result and gb_result %}
+        <h3>🌳 Random Forest Prediction: {{ rf_result }} °C</h3>
+        <h3>🌿 Gradient Boosting Prediction: {{ gb_result }} °C</h3>
+
+        <p>Year: {{ year }}</p>
+        <p>Month: {{ month }}</p>
+        <p>Day: {{ day }}</p>
+        <p>Day of Week: {{ dayofweek }}</p>
+    {% elif error %}
+        <p style="color:red;">Error: {{ error }}</p>
+    {% endif %}
+</body>
+</html>
